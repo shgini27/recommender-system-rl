@@ -1,0 +1,6 @@
+.idea
+__pycache__
+venv
+akyol-recommendation-actor-critic.png
+dataset/test_set.csv
+dataset/train_set.csv
