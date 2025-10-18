@@ -1,7 +1,8 @@
 from train import train_agent
+from test import test_model
 
 HISTORY_LENGTH = 5
-NUMBER_ACTIONS = 3
+NUMBER_ACTIONS = 5
 TRAIN_RATIO = 0.7
 SEED = 32
 ALPHA = 0.00001
@@ -18,6 +19,9 @@ PRODUCT_FILE = 'dataset/product_dataset.csv'
 CUSTOMER_ACTIVITY_FILE = 'dataset/customer_dataset.csv'
 EMBEDDING_FILE = 'dataset/embeddings.csv'
 
+PRODUCT_FEATURE_COLUMNS = ['product_name', 'category_name', 'category_id']
+
 if __name__ == '__main__':
-    train_agent(CUSTOMER_ACTIVITY_FILE, PRODUCT_FILE, TRAIN_SET_FILE, TEST_SET_FILE, EMBEDDING_FILE, ALPHA, BETA, GAMMA,
-                EPISODES, ROUNDS)
+    # train_agent(CUSTOMER_ACTIVITY_FILE, PRODUCT_FILE, TRAIN_SET_FILE, TEST_SET_FILE, EMBEDDING_FILE, ALPHA, BETA, GAMMA,
+    #             EPISODES, ROUNDS)
+    test_model(CUSTOMER_ACTIVITY_FILE, PRODUCT_FILE, EMBEDDING_FILE, PRODUCT_FEATURE_COLUMNS)

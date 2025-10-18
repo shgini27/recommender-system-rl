@@ -171,3 +171,20 @@ def plot_learning_curve(x, scores, figure_file):
     plt.plot(x, running_avg)
     plt.title('Running average of previous 100 scores')
     plt.savefig(figure_file)
+
+
+def recommendations(policy, states, number_actions, embeddings):
+        batch_size = states.shape[0]
+
+        probabilities = policy.predict(states)
+
+        def calculate_score(weights, embedding):
+            return np.dot(weights, embedding.T)
+
+        # Products scores
+        scores = np.array([[[calculate_score(probabilities[i][k], embedding) for embedding in
+                             embeddings.get_embedding_vector()] for k in range(number_actions)] for i in
+                           range(batch_size)])
+
+        return np.array([[embeddings.get_embedding(np.argmax(scores[i][k])) for k in range(number_actions)] for i in
+                         range(batch_size)])

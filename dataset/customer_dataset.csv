@@ -1,4 +1,4 @@
-,customer_id,order_id,activity_sequence,date,ordered_product_id,order_status_id,status_name,product_name,is_return,star
+,customer_id,order_id,activity_sequence,date,ordered_product_id,order_status_id,status_name,ordered_product_name,is_return,star
 0,3,62,1,2018-08-18,844,10,Ошибочный,Чернила Epson Black 100 мл,0,0
 1,3,448,2,2019-05-14,1540,19,Доставлен,Коннектор RJ45 CAT5,0,0
 2,3,488,3,2019-05-21,1540,20,Сбой платежа,Коннектор RJ45 CAT5,0,0

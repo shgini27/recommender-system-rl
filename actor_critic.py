@@ -35,12 +35,14 @@ class Agent(object):
         # self.loss = tf.reduce_mean(tf.squared_difference(self.expected_reward, self.critic_Q_value))
         def custom_loss(y_true, y_pred):
             out = K.clip(y_pred, 1e-8, 1 - 1e-8)
-            log_likelihood = y_true * K.log(out)
+            # log_likelihood = y_true * K.log(out)
             '''
             log_likelihood = (6, 5 ,300) * K.log((6, 3, 300))
+            delta = (6, 5, 1)
             '''
 
-            return K.sum(-log_likelihood * delta)
+            # return K.sum(-log_likelihood * delta)
+            return K.sum(out * delta)
 
         # Actor Network with custom loss function
         actor = Model(inputs=[input_layer, delta], outputs=[probabilities], name='actor')
@@ -60,7 +62,7 @@ class Agent(object):
 
         return actor, critic, policy
 
-    def recommendations(self, states, embeddings, target=False):
+    def recommendations(self, states, embeddings):
         # state = observation[np.newaxis, :]
         # probabilities = self.policy.predict(state)
 
@@ -119,7 +121,7 @@ class Agent(object):
         delta = targets - critic_values
 
         self.actor.fit([states, delta], actions_, verbose=1)
-        self.critic.fit(states, targets, verbose=0)
+        self.critic.fit(states, targets, verbose=1)
 
     def save_models(self):
         self.actor.save('actor_model.h5')
